@@ -3,3 +3,6 @@ local
 .zshrc.local
 .gitconfig.local
 __pycache__
+# Public repo: track only the status line script, never Claude Code settings
+.claude/*
+!.claude/statusline.sh

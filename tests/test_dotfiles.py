@@ -151,6 +151,23 @@ create_link_with_backup "$2" "$3"
         self.run_command(['bash', str(REPO / 'installer/ubuntu.sh')], expected=97)
         self.assertEqual(self.calls(), [['sudo', 'apt', 'update']])
 
+    def test_claude_status_line_setting_keeps_other_settings(self):
+        self.env['HOME'] = str(self.root)
+        script = ['bash', str(REPO / 'installer/claude.sh')]
+        settings = self.root / '.claude/settings.json'
+        self.run_command([*script, '--dry-run'])
+        self.assertFalse(settings.parent.exists())
+        settings.parent.mkdir()
+        settings.write_text('{"theme": "auto", "statusLine": {"command": "old"}}')
+        self.run_command(script)
+        data = json.loads(settings.read_text())
+        self.assertEqual(data['theme'], 'auto')
+        self.assertEqual(data['statusLine']['command'], '~/.claude/statusline.sh')
+        self.assertIn('Already configured', self.run_command(script).stdout)
+        settings.write_text('not json')
+        self.run_command(script, expected=1)
+        self.assertEqual(settings.read_text(), 'not json')
+
     def test_aws_profile_selection_and_cancellation(self):
         for shell in ('bash', 'zsh'):
             with self.subTest(shell=shell):

@@ -9,7 +9,8 @@ dotfiles_links() {
   printf '%s\t%s\n' \
     "$repo/nvim" "$config_dir/nvim" \
     "$repo/.config/htop/htoprc" "$config_dir/htop/htoprc" \
-    "$repo/.config/k9s" "$config_dir/k9s"
+    "$repo/.config/k9s" "$config_dir/k9s" \
+    "$repo/.claude/statusline.sh" "$HOME/.claude/statusline.sh"
 }
 
 create_link_with_backup() {

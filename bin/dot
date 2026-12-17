@@ -30,6 +30,11 @@ while IFS=$'\t' read -r source_file destination; do
     fail "$destination is missing or points elsewhere; run $repo/installer/linkers.sh"
   fi
 done < <(dotfiles_links "$repo")
+if [[ $(jq -r '.statusLine.command // empty' "$HOME/.claude/settings.json" 2>/dev/null) == '~/.claude/statusline.sh' ]]; then
+  ok 'Claude Code status line is configured'
+else
+  warn "Claude Code status line is not configured; run $repo/installer/claude.sh"
+fi
 
 zsh_custom=${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}
 for dependency in "$HOME/.oh-my-zsh/oh-my-zsh.sh" \

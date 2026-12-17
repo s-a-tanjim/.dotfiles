@@ -21,6 +21,7 @@ if [[ -f /etc/os-release ]]; then
     echo "Ubuntu detected. Running ubuntu installer..."
     ./installer/ubuntu.sh "$@"
     ./installer/linkers.sh "$@"
+    ./installer/claude.sh "$@"
 
     if [[ ${1:-} == --dry-run ]]; then
       echo 'Would install tmux plugins with TPM and Vim plugins with Vundle.'
